@@ -763,42 +763,190 @@ button:hover {
   color: #837467;
 }
 
-.suggestion-card {
+.english-container {
+  width: min(92%, 760px);
+}
+
+.english-goals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.english-card {
   margin-top: 22px;
   padding: 26px;
   border-radius: 20px;
-  background: linear-gradient(135deg, #fff4df, #f7e8d8);
-  box-shadow: 0 10px 26px rgba(109, 75, 48, 0.11);
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(109, 75, 48, 0.12);
 }
 
-.suggestion-card h2 {
-  margin-top: 2px;
+.english-goals .english-card {
+  margin-top: 0;
 }
 
-.random-suggestion {
-  display: grid;
-  gap: 8px;
-  min-height: 82px;
-  margin: 18px 0;
-  padding: 18px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.78);
+.english-card h2 {
+  margin-bottom: 12px;
 }
 
-.random-suggestion a {
-  color: #70472f;
-  font-size: 1.2rem;
+.goal-card-short {
+  border-top: 5px solid #d99464;
+}
+
+.goal-card-long {
+  border-top: 5px solid #b481bd;
+}
+
+.goal-text,
+.next-action-text {
+  min-height: 3em;
+  margin-bottom: 18px;
+  color: #55473d;
   font-weight: 700;
   overflow-wrap: anywhere;
 }
 
-.suggestion-label {
-  color: #837467;
+.english-goal-form,
+.english-action-form,
+.next-action-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.english-goal-form input,
+.english-action-form input {
+  min-width: 0;
+  flex: 1;
+  padding: 12px 14px;
+  border: 2px solid #efd9c5;
+  border-radius: 10px;
+  background: #fffdf9;
+  font: inherit;
+}
+
+.goal-complete-button {
+  width: 100%;
+  margin-top: 12px;
+  background: #fff4df;
+  color: #9c5739;
+}
+
+.goal-complete-button:disabled,
+.next-action-controls button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.next-action-card {
+  background: linear-gradient(135deg, #fff4df, #f7e8d8);
+}
+
+.next-action-note {
+  margin: 12px 0 0;
+  color: #76695d;
   font-size: 0.9rem;
 }
 
-#shuffle-suggestion {
-  min-height: 46px;
+.english-action-list,
+.english-history-list {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.english-action-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: 12px;
+  background: #fffaf5;
+}
+
+.english-action-list li > span {
+  overflow-wrap: anywhere;
+}
+
+.english-history-list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+  border-radius: 14px;
+}
+
+.english-history-list .action-record {
+  background: #f3f7ed;
+  color: #486142;
+}
+
+.english-history-list .goal-record {
+  background: #fff0d8;
+  color: #8b4c27;
+  box-shadow: inset 4px 0 #d27845;
+}
+
+.english-record-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.english-history-list div {
+  display: grid;
+  gap: 3px;
+}
+
+.english-history-list small {
+  color: inherit;
+  opacity: 0.78;
+}
+
+.hobby-home-section {
+  margin-top: 30px;
+}
+
+.hobby-home-section h2 {
+  margin-bottom: 16px;
+}
+
+.hobby-home-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.hobby-home-card {
+  display: grid;
+  gap: 7px;
+  min-height: 166px;
+  padding: 20px;
+  border-radius: 18px;
+  background: #fffdf9;
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(109, 75, 48, 0.11);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.hobby-home-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 13px 30px rgba(109, 75, 48, 0.15);
+}
+
+.hobby-home-card > span {
+  font-size: 1.45rem;
+}
+
+.hobby-home-card small {
+  color: #9c6848;
+}
+
+.hobby-home-card b {
+  overflow-wrap: anywhere;
 }
 
 .expense-container {
@@ -1358,9 +1506,45 @@ button:hover {
     grid-template-columns: 1fr;
   }
 
-  .today-card,
-  .suggestion-card {
+  .hobby-home-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hobby-home-card {
+    min-height: 0;
     padding: 18px;
+  }
+
+  .today-card {
+    padding: 18px;
+  }
+
+  .english-goals {
+    grid-template-columns: 1fr;
+  }
+
+  .english-card {
+    padding: 20px;
+  }
+
+  .english-goal-form,
+  .english-action-form,
+  .next-action-controls,
+  .english-action-list li {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .english-goal-form button,
+  .english-action-form button,
+  .next-action-controls button {
+    min-height: 44px;
+  }
+
+  .english-action-list .item-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
   }
 
   .habit-item {

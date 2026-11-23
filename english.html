@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>英語学習 | みゃーの家</title>
+    <link rel="icon" type="image/png" href="image/icon.PNG" />
+    <link rel="apple-touch-icon" href="image/icon.PNG" />
+    <meta name="apple-mobile-web-app-title" content="みゃーの家" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container english-container">
+      <header>
+        <p class="eyebrow">HOBBY TIME</p>
+        <h1>📘 英語学習</h1>
+        <p>目標と小さな一歩を、ゆるく続けよう。</p>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="app-nav">☰ メニュー</button>
+        <nav id="app-nav" class="app-nav" aria-label="メインメニュー" hidden>
+          <a href="home.html">HOME</a><a href="todo.html">やることリスト</a><a href="expenses.html">支出メモ</a><a href="assets.html">資産記録</a><a href="media.html">読みたい本</a><a href="movies.html">見たい映画</a><a href="habits.html">習慣登録</a><a class="active" href="english.html" aria-current="page">英語学習</a><a href="music.html">音楽</a><a href="history.html">がんばった記録</a><a href="backup.html">バックアップ</a>
+        </nav>
+      </header>
+
+      <section class="english-goals" aria-label="英語学習の目標">
+        <article class="english-card goal-card-short">
+          <p class="eyebrow">SHORT-TERM GOAL</p><h2>🎯 短期目標</h2>
+          <form id="short-goal-form" class="english-goal-form"><label class="sr-only" for="short-goal-input">短期目標</label><input id="short-goal-input" type="text" placeholder="例：今月中に単語帳を1周する" autocomplete="off" /><button type="submit">保存</button></form>
+          <button id="complete-short-goal" class="goal-complete-button" type="button">達成した！</button>
+        </article>
+        <article class="english-card goal-card-long">
+          <p class="eyebrow">MID &amp; LONG-TERM GOAL</p><h2>🌟 中長期目標</h2>
+          <form id="long-goal-form" class="english-goal-form"><label class="sr-only" for="long-goal-input">中長期目標</label><input id="long-goal-input" type="text" placeholder="例：海外旅行で英語を話す" autocomplete="off" /><button type="submit">保存</button></form>
+          <button id="complete-long-goal" class="goal-complete-button" type="button">達成した！</button>
+        </article>
+      </section>
+
+      <section class="english-card next-action-card" aria-labelledby="next-action-title">
+        <p class="eyebrow">NEXT ACTION</p><h2 id="next-action-title">👣 次のアクション</h2>
+        <p id="next-action-text" class="next-action-text">アクションリストから「次にやる」を選んで設定しよう。</p>
+        <button id="complete-next-action" type="button">できた！</button>
+      </section>
+
+      <section class="english-card" aria-labelledby="action-list-title">
+        <p class="eyebrow">ACTION LIST</p><h2 id="action-list-title">📝 アクションリスト</h2>
+        <form id="action-form" class="english-action-form"><label class="sr-only" for="action-input">アクション</label><input id="action-input" type="text" placeholder="例：英単語を10個復習する" autocomplete="off" /><button type="submit">追加</button></form>
+        <p id="action-empty" class="empty-message">まだアクションがありません。</p><ul id="action-list" class="english-action-list"></ul>
+      </section>
+
+      <section class="english-card" aria-labelledby="english-history-title">
+        <p class="eyebrow">ACHIEVEMENT LOG</p><h2 id="english-history-title">🏆 達成記録</h2>
+        <p id="english-history-empty" class="empty-message">達成すると、ここに記録されます。</p><ol id="english-history-list" class="english-history-list"></ol>
+      </section>
+    </main>
+    <script src="menu.js"></script>
+    <script src="english.js"></script>
+  </body>
+</html>

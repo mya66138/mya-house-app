@@ -24,6 +24,8 @@
           <a href="media.html">読みたい本</a>
           <a href="movies.html">見たい映画</a>
           <a href="habits.html">習慣登録</a>
+          <a href="english.html">英語学習</a>
+          <a href="music.html">音楽</a>
           <a href="history.html">がんばった記録</a>
           <a href="backup.html">バックアップ</a>
         </nav>
@@ -36,12 +38,6 @@
           <span id="today-todo-count" class="today-count">0件</span>
           <ul id="today-todos" class="today-list"></ul>
         </a>
-        <a class="today-card" href="todo.html">
-          <span class="today-icon">🛒</span>
-          <strong>買いたいもの</strong>
-          <span id="today-shopping-count" class="today-count">0件</span>
-          <ul id="today-shopping" class="today-list"></ul>
-        </a>
         <a class="expense-home-link" href="expenses.html">
           <span class="expense-home-icon">💰</span>
           <span><strong>支出を記録する</strong><small>今月の支出</small></span>
@@ -49,14 +45,17 @@
         </a>
       </section>
 
-      <section class="suggestion-card" aria-labelledby="suggestion-title">
-        <div>
-          <p class="eyebrow">PICK FOR YOU</p>
-          <h2 id="suggestion-title">🎲 今日のランダム提案</h2>
+      <section class="hobby-home-section" aria-labelledby="hobby-home-title">
+        <p class="eyebrow">HOBBY TIME</p>
+        <h2 id="hobby-home-title">趣味の時間</h2>
+        <div class="hobby-home-grid">
+          <a class="hobby-home-card" href="english.html"><span>📘</span><strong>英語学習</strong><small>次のアクション</small><b id="home-english-action">まだ設定されていません</b></a>
+          <a class="hobby-home-card" href="music.html"><span>🎵</span><strong>音楽</strong><small>次のアクション</small><b id="home-music-action">まだ設定されていません</b></a>
+          <a class="hobby-home-card" href="media.html"><span>📖</span><strong>読書</strong><small>いま読んでいる本</small><b id="home-current-book">まだ登録されていません</b></a>
+          <a class="hobby-home-card" href="movies.html"><span>🎬</span><strong>映画</strong><small>今日のおすすめ</small><b id="home-movie-pick">見たい映画を登録してみよう</b></a>
         </div>
-        <div id="random-suggestion" class="random-suggestion" aria-live="polite"></div>
-        <button id="shuffle-suggestion" type="button">別の提案を見る</button>
       </section>
+
     </main>
 
     <script src="menu.js"></script>

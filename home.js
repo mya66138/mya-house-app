@@ -1,8 +1,5 @@
 const TODAY_KEYS = {
   todos: "myaa-house-todos",
-  shopping: "myaa-house-shopping-list",
-  toReadBooks: "myaa-house-books-to-read",
-  movies: "myaa-house-movies",
   expenses: "myaa-house-expenses",
 };
 
@@ -47,7 +44,6 @@ function renderList(listId, countId, items, unit = "件") {
 
 const today = localDate();
 const todos = getList(TODAY_KEYS.todos);
-const shopping = getList(TODAY_KEYS.shopping);
 const expenses = getList(TODAY_KEYS.expenses);
 
 document.querySelector("#today-date").textContent = new Intl.DateTimeFormat("ja-JP", {
@@ -72,48 +68,42 @@ document.querySelector("#home-expense-total").textContent = new Intl.NumberForma
   currency: "JPY",
   maximumFractionDigits: 0,
 }).format(currentExpenseTotal);
-renderList(
-  "#today-shopping",
-  "#today-shopping-count",
-  shopping.filter((item) => item.category === "shopping-now" && !item.completed).map((item) => item.text),
-);
-const suggestions = [
-  ...todos
-    .filter((item) => item.category === "someday" && !item.completed)
-    .map((item) => ({ icon: "💭", label: "そのうちやりたいこと", text: item.text, href: "todo.html" })),
-  ...shopping
-    .filter((item) => item.category === "shopping-someday" && !item.completed)
-    .map((item) => ({ icon: "🛍️", label: "そのうち買いたいもの", text: item.text, href: "todo.html" })),
-  ...getList(TODAY_KEYS.toReadBooks)
-    .map((item) => ({ icon: "📚", label: "読みたい本", text: item.text, href: "media.html" })),
-  ...getList(TODAY_KEYS.movies)
-    .map((item) => ({ icon: "🎬", label: "見たい映画", text: item.text, href: "movies.html" })),
-];
 
-let lastSuggestionIndex = -1;
-
-function showRandomSuggestion() {
-  const container = document.querySelector("#random-suggestion");
-  container.replaceChildren();
-  if (suggestions.length === 0) {
-    container.textContent = "候補を登録すると、ここで今日のおすすめを選びます。";
-    document.querySelector("#shuffle-suggestion").disabled = true;
-    return;
+function getStoredObject(key) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key));
+    return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+  } catch {
+    return {};
   }
-
-  let index = Math.floor(Math.random() * suggestions.length);
-  if (suggestions.length > 1 && index === lastSuggestionIndex) index = (index + 1) % suggestions.length;
-  lastSuggestionIndex = index;
-  const suggestion = suggestions[index];
-
-  const label = document.createElement("span");
-  label.className = "suggestion-label";
-  label.textContent = `${suggestion.icon} ${suggestion.label}`;
-  const link = document.createElement("a");
-  link.href = suggestion.href;
-  link.textContent = suggestion.text;
-  container.append(label, link);
 }
 
-document.querySelector("#shuffle-suggestion").addEventListener("click", showRandomSuggestion);
-showRandomSuggestion();
+function setHomeCardText(selector, text, fallback) {
+  document.querySelector(selector).textContent = text || fallback;
+}
+
+setHomeCardText(
+  "#home-english-action",
+  getStoredObject("myaa-house-english-study-v2").nextAction?.text,
+  "まだ設定されていません",
+);
+setHomeCardText(
+  "#home-music-action",
+  getStoredObject("myaa-house-music-v1").nextAction?.text,
+  "まだ設定されていません",
+);
+setHomeCardText(
+  "#home-current-book",
+  getList("myaa-house-books-current")[0]?.text,
+  "まだ登録されていません",
+);
+
+const movies = getList("myaa-house-movies");
+const moviePickKey = "myaa-house-home-movie-pick";
+const savedMoviePick = getStoredObject(moviePickKey);
+let moviePick = movies.find((movie) => movie.id === savedMoviePick.id && savedMoviePick.date === today);
+if (!moviePick && movies.length) {
+  moviePick = movies[Math.floor(Math.random() * movies.length)];
+  localStorage.setItem(moviePickKey, JSON.stringify({ date: today, id: moviePick.id }));
+}
+setHomeCardText("#home-movie-pick", moviePick?.text, "見たい映画を登録してみよう");
