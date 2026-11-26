@@ -1,6 +1,5 @@
 const EXPENSE_STORAGE_KEY = "myaa-house-expenses";
 const FIXED_EXPENSE_STORAGE_KEY = "myaa-house-fixed-expenses";
-const FIXED_EXPENSE_EXCLUSION_STORAGE_KEY = "myaa-house-fixed-expense-exclusions";
 const LAST_PAYMENT_KEY = "myaa-house-expense-last-payment";
 
 const paymentLabels = { cash: "現金", paypay: "PayPay", credit: "クレジット", bank: "銀行引き落とし" };
@@ -69,19 +68,6 @@ function saveFixedExpenses(expenses) {
   localStorage.setItem(FIXED_EXPENSE_STORAGE_KEY, JSON.stringify(expenses));
 }
 
-function getFixedExpenseExclusions() {
-  try {
-    const exclusions = JSON.parse(localStorage.getItem(FIXED_EXPENSE_EXCLUSION_STORAGE_KEY));
-    return Array.isArray(exclusions) ? exclusions : [];
-  } catch {
-    return [];
-  }
-}
-
-function saveFixedExpenseExclusions(exclusions) {
-  localStorage.setItem(FIXED_EXPENSE_EXCLUSION_STORAGE_KEY, JSON.stringify(exclusions));
-}
-
 function createId() {
   return crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`;
 }
@@ -102,10 +88,7 @@ function sum(expenses) {
 function ensureFixedExpensesForMonth(month) {
   const fixedExpenses = getFixedExpenses();
   const expenses = getExpenses();
-  const exclusions = getFixedExpenseExclusions();
   const missingExpenses = fixedExpenses.filter(
-    (expense) => !exclusions.includes(`${expense.id}:${month}`),
-  ).filter(
     (fixedExpense) => !expenses.some(
       (expense) => expense.fixedExpenseId === fixedExpense.id && String(expense.date).startsWith(month),
     ),
@@ -201,7 +184,6 @@ function renderFixedExpenses() {
   const fixedExpenses = getFixedExpenses();
   const currentMonth = monthKey(new Date());
   const currentMonthExpenses = getExpenses().filter((expense) => String(expense.date).startsWith(currentMonth));
-  const exclusions = getFixedExpenseExclusions();
   fixedExpenseList.replaceChildren();
   fixedExpenseEmpty.hidden = fixedExpenses.length > 0;
 
@@ -215,45 +197,26 @@ function renderFixedExpenses() {
     details.append(name, summary);
 
     const currentExpense = currentMonthExpenses.find((itemExpense) => itemExpense.fixedExpenseId === expense.id);
-    const exclusion = `${expense.id}:${currentMonth}`;
     if (currentExpense) {
       const monthlyState = document.createElement("small");
       monthlyState.className = "fixed-expense-current-state";
-      monthlyState.textContent = `今月：${currentExpense.fixedExpenseStatus === "confirmed" ? "確定" : "予定"} ${formatMoney(currentExpense.amount)}`;
-      details.append(monthlyState);
-    } else if (exclusions.includes(exclusion)) {
-      const monthlyState = document.createElement("small");
-      monthlyState.className = "fixed-expense-current-state";
-      monthlyState.textContent = "今月：除外済み";
+      monthlyState.textContent = `今月：${formatMoney(currentExpense.amount)}`;
       details.append(monthlyState);
     }
 
     const actions = document.createElement("div");
     actions.className = "fixed-expense-item-actions";
     if (currentExpense) {
-      const confirmButton = document.createElement("button");
-      confirmButton.type = "button";
-      confirmButton.className = "item-action fixed-confirm-button";
-      const isConfirmed = currentExpense.fixedExpenseStatus === "confirmed";
-      confirmButton.textContent = isConfirmed ? "予定に戻す" : "確定する";
-      confirmButton.addEventListener("click", () => {
-        saveExpenses(getExpenses().map((itemExpense) => (
-          itemExpense.id === currentExpense.id
-            ? { ...itemExpense, fixedExpenseStatus: isConfirmed ? "planned" : "confirmed" }
-            : itemExpense
-        )));
-        renderExpenses();
-      });
       const editButton = document.createElement("button");
       editButton.type = "button";
       editButton.className = "item-action fixed-edit-button";
       editButton.textContent = "今月だけ変更";
       editButton.addEventListener("click", () => {
-        const value = window.prompt("この月の固定費の金額を入力してください。", String(currentExpense.amount));
+        const value = window.prompt("この月の固定費の金額を入力してください。ゼロ円にすることもできます。", String(currentExpense.amount));
         if (value === null) return;
         const amount = Number(value.replaceAll(",", "").trim());
-        if (!Number.isInteger(amount) || amount < 1) {
-          window.alert("1円以上の整数を入力してください。");
+        if (!Number.isInteger(amount) || amount < 0) {
+          window.alert("0円以上の整数を入力してください。");
           return;
         }
         saveExpenses(getExpenses().map((itemExpense) => (
@@ -261,35 +224,14 @@ function renderFixedExpenses() {
         )));
         renderExpenses();
       });
-      const removeMonthButton = document.createElement("button");
-      removeMonthButton.type = "button";
-      removeMonthButton.className = "item-action delete-button";
-      removeMonthButton.textContent = "今月は除外";
-      removeMonthButton.addEventListener("click", () => {
-        if (!window.confirm("今月分の固定費を支出から除外しますか？固定費の登録自体は残ります。")) return;
-        if (!exclusions.includes(exclusion)) saveFixedExpenseExclusions([...exclusions, exclusion]);
-        saveExpenses(getExpenses().filter((itemExpense) => itemExpense.id !== currentExpense.id));
-        renderExpenses();
-      });
-      actions.append(confirmButton, editButton, removeMonthButton);
-    } else if (exclusions.includes(exclusion)) {
-      const restoreMonthButton = document.createElement("button");
-      restoreMonthButton.type = "button";
-      restoreMonthButton.className = "item-action fixed-confirm-button";
-      restoreMonthButton.textContent = "今月に戻す";
-      restoreMonthButton.addEventListener("click", () => {
-        saveFixedExpenseExclusions(getFixedExpenseExclusions().filter((itemExclusion) => itemExclusion !== exclusion));
-        ensureFixedExpensesForMonth(currentMonth);
-        renderExpenses();
-      });
-      actions.append(restoreMonthButton);
+      actions.append(editButton);
     }
     const deleteButton = document.createElement("button");
     deleteButton.type = "button";
     deleteButton.className = "item-action delete-button";
     deleteButton.textContent = "消す";
     deleteButton.addEventListener("click", () => {
-      if (!window.confirm(`「${expense.name}」の固定費登録を削除しますか？今月分は支出から除外され、先月までの記録は残ります。`)) return;
+      if (!window.confirm(`「${expense.name}」の固定費登録を削除しますか？今月分の記録は削除され、先月までの記録は残ります。`)) return;
       saveFixedExpenses(getFixedExpenses().filter((itemExpense) => itemExpense.id !== expense.id));
       saveExpenses(getExpenses().filter((itemExpense) => !(
         itemExpense.fixedExpenseId === expense.id && String(itemExpense.date).startsWith(currentMonth)

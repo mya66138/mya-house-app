@@ -6,12 +6,12 @@ const menuOrder = [
   "todo.html",
   "habits.html",
   "history.html",
+  "expenses.html",
+  "assets.html",
   "english.html",
   "music.html",
   "media.html",
   "movies.html",
-  "expenses.html",
-  "assets.html",
   "backup.html",
 ];
 const menuLabels = {
